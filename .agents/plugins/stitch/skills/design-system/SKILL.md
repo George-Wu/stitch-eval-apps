@@ -163,31 +163,17 @@ design system in Stitch using MCP tools.
 
 **Two-step design system creation:**
 
-> [!CAUTION]
-> Do NOT pass an empty `designSystem: {}` to `create_design_system`. This
-> creates an asset with an empty `theme: {}` that `update_design_system` cannot
-> fix — all subsequent updates fail with "invalid argument".
+Read [reference/tool-schema.md](reference/tool-schema.md) for the exact call
+formats before making these calls.
 
-1. Call `create_design_system` with the **full theme configuration** including
-   all required fields. Map DESIGN.md content to the `theme` fields:
-   - `colorMode` — `LIGHT` or `DARK`
-   - `font` — Legacy font field — **must match `headlineFont`**
-   - `headlineFont` — Font for headlines (e.g., `PLUS_JAKARTA_SANS`)
-   - `bodyFont` — Font for body text (e.g., `BE_VIETNAM_PRO`)
-   - `roundness` — `ROUND_FOUR`, `ROUND_EIGHT`, `ROUND_TWELVE`, or `ROUND_FULL`
-   - `customColor` — Primary brand color hex (e.g., `#E8732A`)
-   - `colorVariant` — (optional) `FIDELITY`, `TONAL`, `VIBRANT`, etc.
-   - `overridePrimaryColor`, `overrideSecondaryColor`, `overrideTertiaryColor`,
-     `overrideNeutralColor` — (optional) hex color overrides
-   - `spacingScale` — (optional) spacing scale factor (default: `3`)
-   - `designMd` — (optional) full DESIGN.md markdown for detailed specs
-2. Immediately call `update_design_system` with the **same full theme** using
-   the returned asset ID (format: `assets/{asset_id}`). This step is required
-   to display the design system in the Stitch UI.
+1. Call `create_design_system` with **only `displayName`** — no theme fields.
+   This creates the asset shell and returns the asset ID.
+2. Immediately call `update_design_system` with the `designMd` field set to
+   the full DESIGN.md content. Use the returned asset ID as the `name`
+   (format: `assets/{asset_id}`).
 
 > [!IMPORTANT]
-> Always set both `font` and `headlineFont` to the same value. The `font` field
-> is a legacy requirement — omitting it may cause validation failures.
+> When calling `update_design_system`, you must provide the required theme fields (`colorMode`, `headlineFont`, `bodyFont`, `roundness`, `customColor`) in addition to `designMd`, following the schema defined in `reference/tool-schema.md`.
 
 Once both `create_design_system` and `update_design_system` have been called,
 Stitch holds the design tokens at the project level — you do NOT need to repeat

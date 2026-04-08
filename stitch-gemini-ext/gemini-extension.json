@@ -1,0 +1,15 @@
+{
+  "name": "stitch-gemini-ext",
+  "version": "1.0.0",
+  "description": "Gemini CLI Extension for Stitch UI Design Agent",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "stitch": {
+      "httpUrl": "https://stitch.googleapis.com/mcp",
+      "headers": {
+        "X-Goog-Api-Key": "AQ.Ab8RN6JVI4JqO-Pl6e9LlRN-ax5GNNWhIPSfZMDK28bCbpLsBQ"
+      },
+      "timeout": 300000
+    }
+  }
+}
