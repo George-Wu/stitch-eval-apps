@@ -1,0 +1,227 @@
+[
+  {
+    "id": "code_to_design_portfolio",
+    "name": "Extract Static HTML from Portfolio",
+    "skill": "extract-static-html",
+    "prompt": "Extract the static HTML for the Home, Projects, About, and Contact pages from the react-tailwindcss-portfolio application. Save these as Home.html, Projects.html, About.html, and Contact.html. After that, create a new Stitch project named react-tailwindcss-portfolio-{date} and upload the files to it.",
+    "assertions": [
+      {
+        "type": "file_exists",
+        "path": ".stitch/Home.html"
+      },
+      {
+        "type": "contains_text",
+        "path": ".stitch/Home.html",
+        "text": "More Projects"
+      },
+      {
+        "type": "file_exists",
+        "path": ".stitch/Projects.html"
+      },
+      {
+        "type": "contains_text",
+        "path": ".stitch/Projects.html",
+        "text": "Search projects"
+      },
+      {
+        "type": "file_exists",
+        "path": ".stitch/About.html"
+      },
+      {
+        "type": "contains_text",
+        "path": ".stitch/About.html",
+        "text": "About Me"
+      },
+      {
+        "type": "file_exists",
+        "path": ".stitch/Contact.html"
+      },
+      {
+        "type": "contains_text",
+        "path": ".stitch/Contact.html",
+        "text": "Contact"
+      }
+    ]
+  },
+  {
+    "id": "code_to_design_stitch_mcp",
+    "name": "Extract Static HTML from Stitch MCP",
+    "skill": "extract-static-html",
+    "prompt": "Please invoke the extract-static-html skill for the stitch-mcp project. I need the HTML for Home, Tracker, and ResortDetail saved as stitch-mcp-home.html, stitch-mcp-tracker.html, and stitch-mcp-resortdetail.html. Once done, make sure to upload them to a brand new project in Stitch titled stitch-mcp-{date}.",
+    "assertions": [
+      {
+        "type": "file_exists",
+        "path": ".stitch/stitch-mcp-home.html"
+      },
+      {
+        "type": "contains_text",
+        "path": ".stitch/stitch-mcp-home.html",
+        "text": "Alps Resorts"
+      },
+      {
+        "type": "file_exists",
+        "path": ".stitch/stitch-mcp-tracker.html"
+      },
+      {
+        "type": "file_exists",
+        "path": ".stitch/stitch-mcp-resortdetail.html"
+      }
+    ]
+  },
+  {
+    "id": "code_to_design_bulletproof_react",
+    "name": "Extract Static HTML from Bulletproof React",
+    "skill": "extract-static-html",
+    "prompt": "For the bulletproof-react project (apps/react-vite area), extract the HTML of the Landing, Dashboard, and Profile views. Name the output files bulletproof-react-landing.html, bulletproof-react-dashboard.html, and bulletproof-react-profile.html. Your final task is to upload these extracted assets to a new Stitch project named bulletproof-react-{date}.",
+    "assertions": [
+      {
+        "type": "file_exists",
+        "path": ".stitch/bulletproof-react-landing.html"
+      },
+      {
+        "type": "file_exists",
+        "path": ".stitch/bulletproof-react-dashboard.html"
+      },
+      {
+        "type": "file_exists",
+        "path": ".stitch/bulletproof-react-profile.html"
+      }
+    ]
+  },
+  {
+    "id": "code_to_design_calculator",
+    "name": "Extract Static HTML from Calculator",
+    "skill": "extract-static-html",
+    "prompt": "I need you to grab the static HTML of the calculator's main page. Save it locally as calculator-home.html. Then, proceed to upload this file to a newly created project in Stitch called calculator-{date}.",
+    "assertions": [
+      {
+        "type": "file_exists",
+        "path": ".stitch/calculator-home.html"
+      }
+    ]
+  },
+  {
+    "id": "code_to_design_cal_com",
+    "name": "Extract Static HTML from Cal.com",
+    "skill": "extract-static-html",
+    "prompt": "Extract 2 pages from the cal.com repo (look in apps/web) as static HTML. The files should be named cal-com-1.html and cal-com-2.html. After extraction, upload them to a new project on Stitch. Call the project cal.com-{date}.",
+    "assertions": [
+      {
+        "type": "file_exists",
+        "path": ".stitch/cal-com-1.html"
+      },
+      {
+        "type": "file_exists",
+        "path": ".stitch/cal-com-2.html"
+      }
+    ]
+  },
+  {
+    "id": "code_to_design_kibana",
+    "name": "Extract Static HTML from Kibana",
+    "skill": "extract-static-html",
+    "prompt": "Run the static HTML extraction on 2 pages of Kibana. Save the results as kibana-1.html and kibana-2.html. Then, ensure these files are uploaded to a new Stitch project named kibana-{date}.",
+    "assertions": [
+      {
+        "type": "file_exists",
+        "path": ".stitch/kibana-1.html"
+      },
+      {
+        "type": "file_exists",
+        "path": ".stitch/kibana-2.html"
+      }
+    ]
+  },
+  {
+    "id": "code_to_design_sentry",
+    "name": "Extract Static HTML from Sentry",
+    "skill": "extract-static-html",
+    "prompt": "Extract the HTML for 2 pages of the Sentry project, saving them to sentry-1.html and sentry-2.html respectively. Finally, upload the generated files to a new project in Stitch named sentry-{date}.",
+    "assertions": [
+      {
+        "type": "file_exists",
+        "path": ".stitch/sentry-1.html"
+      },
+      {
+        "type": "file_exists",
+        "path": ".stitch/sentry-2.html"
+      }
+    ]
+  },
+  {
+    "id": "code_to_design_aura",
+    "name": "Extract Static HTML from Aura Quiet Living",
+    "skill": "extract-static-html",
+    "prompt": "Extract the HTML for all 4 main views of the aura-quiet-living project: Home, ProductDetail, JournalDetail, and Checkout. Save them as aura-home.html, aura-product.html, aura-journal.html, and aura-checkout.html respectively. Finally, upload the generated files to a new project in Stitch named aura-quiet-living-{date}.",
+    "assertions": [
+      {
+        "type": "file_exists",
+        "path": ".stitch/aura-home.html"
+      },
+      {
+        "type": "file_exists",
+        "path": ".stitch/aura-product.html"
+      },
+      {
+        "type": "file_exists",
+        "path": ".stitch/aura-journal.html"
+      },
+      {
+        "type": "file_exists",
+        "path": ".stitch/aura-checkout.html"
+      }
+    ]
+  },
+  {
+    "id": "code_to_design_geoseeker",
+    "name": "Extract Static HTML from GeoSeeker",
+    "skill": "extract-static-html",
+    "prompt": "Process the geoseeker project to extract all 2 main states: API Key Setup and Main Game Map. Save them as geoseeker-setup.html and geoseeker-map.html. Then upload them to a new Stitch project called geoseeker-{date}.",
+    "assertions": [
+      {
+        "type": "file_exists",
+        "path": ".stitch/geoseeker-setup.html"
+      },
+      {
+        "type": "file_exists",
+        "path": ".stitch/geoseeker-map.html"
+      }
+    ]
+  },
+  {
+    "id": "code_to_design_infogenius",
+    "name": "Extract Static HTML from InfoGenius",
+    "skill": "extract-static-html",
+    "prompt": "For the infogenius app, extract all 3 main views: Intro, Search Results, and Infographic. Save them as infogenius-intro.html, infogenius-results.html, and infogenius-infographic.html. Ensure they are uploaded to a new Stitch project named infogenius-{date}.",
+    "assertions": [
+      {
+        "type": "file_exists",
+        "path": ".stitch/infogenius-intro.html"
+      },
+      {
+        "type": "file_exists",
+        "path": ".stitch/infogenius-results.html"
+      },
+      {
+        "type": "file_exists",
+        "path": ".stitch/infogenius-infographic.html"
+      }
+    ]
+  },
+  {
+    "id": "code_to_design_lyria",
+    "name": "Extract Static HTML from Lyria Studio",
+    "skill": "extract-static-html",
+    "prompt": "Extract the HTML for all 2 main views of the lyria-studio project: Main Composer and Video Export Player. Save them as lyria-composer.html and lyria-player.html. Upload the results to a new Stitch project named lyria-studio-{date}.",
+    "assertions": [
+      {
+        "type": "file_exists",
+        "path": ".stitch/lyria-composer.html"
+      },
+      {
+        "type": "file_exists",
+        "path": ".stitch/lyria-player.html"
+      }
+    ]
+  }
+]

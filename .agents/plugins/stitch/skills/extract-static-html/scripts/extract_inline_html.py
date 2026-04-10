@@ -133,7 +133,7 @@ def fix_react_attributes(html):
   return html
 
 
-def convert(jsx, title, head_template):
+def convert(jsx, title, head_template, exclude_pattern=None):
   lines = jsx.split('\n')
   body_lines, in_ret = [], False
   for l in lines:
@@ -153,6 +153,11 @@ def convert(jsx, title, head_template):
         continue
       body_lines.append(l)
   body = '\n'.join(body_lines)
+  
+  if exclude_pattern:
+    print(f"Applying exclude pattern: {exclude_pattern}")
+    body = re.sub(exclude_pattern, '', body, flags=re.DOTALL)
+    
   body = re.sub(r'\bclassName=', 'class=', body)
   body = convert_styles(body)
   body = re.sub(r'<Link\s+to="[^"]*"\s+class=', '<div class=', body)
@@ -217,6 +222,10 @@ def main():
       action='append',
       help='Page to convert in format: src_file:dst_filename:title',
   )
+  parser.add_argument(
+      '--exclude-pattern',
+      help='Regex pattern to exclude from the body HTML (e.g., for dialogs)',
+  )
 
   args = parser.parse_args()
 
@@ -235,6 +244,10 @@ def main():
       )
       tailwind_js = re.sub(
           r'module\.exports\s*=\s*', 'tailwind.config = ', tailwind_js
+      )
+      # Remove Node-style requires that fail in the browser
+      tailwind_js = re.sub(
+          r'.*require\([\'"]tailwindcss/colors[\'"]\).*?\n?', '', tailwind_js
       )
 
   css_content = ''
@@ -312,7 +325,7 @@ def main():
     with open(src) as f:
       jsx = f.read()
 
-    html = convert(jsx, title, head_template)
+    html = convert(jsx, title, head_template, exclude_pattern=args.exclude_pattern)
 
     with open(dst, 'w') as f:
       f.write(html)

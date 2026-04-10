@@ -36,12 +36,13 @@ Use the Python script to convert JSX directly to HTML. If the page uses custom c
 
         1. **Read `App.js`** (or the root layout) and identify which components wrap every route (e.g., `<AppHeader />`, `<AppFooter />`, `<Sidebar />`).
         2. **Read each wrapper component** and flatten it into static HTML the same way you flatten page content — resolve conditional rendering, replace `<Link>` with `<a>`, replace icons with emoji or SVG placeholders, and hardcode any dynamic values.
-        3. **Assemble the mock** in this order:
+        3. **Preserve Logos and Branding**: Do NOT replace logos with text placeholders. If the logo is an image (SVG, PNG, etc.), use an `<img>` tag with the correct local path (e.g., `src/images/logo.svg`) so that the post-processing script can inline it later.
+        4. **Assemble the mock** in this order:
            - Outermost layout `<div>` with background/theme classes from the root component
            - Flattened header / navigation bar
            - Page-specific content
            - Flattened footer
-        4. **Verify** that the mock's structure matches what a user would see at the corresponding route in a browser. If the app has a sidebar layout, include the sidebar too.
+        5. **Verify** that the mock's structure matches what a user would see at the corresponding route in a browser. If the app has a sidebar layout, include the sidebar too.
 
         #### Handling Conditional Rendering / UI State
 
@@ -60,6 +61,15 @@ Use the Python script to convert JSX directly to HTML. If the page uses custom c
         > [!WARNING]
         > Never include fake data that doesn't exist in the initial app state. For example, don't add a "Songs Gallery" section with mock results if the app starts with an empty results array. Only include UI that actually appears in the chosen state.
 
+        #### Excluding Floating/Interactive Elements
+
+        Extracted static HTML is often used for visual comparison or design review. Floating interactive elements like AI assistants, chat widgets, cookie banners, and feedback buttons can obscure the main content and cause false positives in visual regression tests if they render dynamically.
+
+        When building the mock file:
+        1. **Identify floating elements**: Look for fixed-position elements (e.g., classes like `fixed`, `bottom-8`, `right-8`, `z-50`).
+        2. **Remove them from the mock**: If an element is an interactive overlay that is not part of the core page design being evaluated, delete its JSX from the mock file entirely.
+        3. **Keep layout essentials**: Do not remove fixed elements that are part of the essential page layout, such as fixed headers or sidebars.
+
     2.  **Run Extraction Script**:
         ```bash
         python3 .agents/plugins/stitch/skills/extract-static-html/scripts/extract_inline_html.py \
@@ -71,7 +81,7 @@ Use the Python script to convert JSX directly to HTML. If the page uses custom c
         ```
 
         **Script flags**:
-        - `--tailwind-config`: Path to `tailwind.config.js` (auto-converts `export default` and `module.exports` to browser-compatible `tailwind.config = `).
+        - `--tailwind-config`: Path to `tailwind.config.js` (auto-converts `export default` and `module.exports` to browser-compatible `tailwind.config = `, and removes Node-style `require('tailwindcss/colors')` lines that fail in the browser).
         - `--index-css`: Path to the app's main CSS file. `@import` statements are converted to `<link>` tags; `@tailwind` directives are stripped.
         - `--extra-css`: **(Recommended)** Path to the app's `index.html` to extract custom `<style>` blocks (e.g., custom gradients, scrollbar styles, glass effects) and font `<link>` tags (e.g., Google Fonts). Many apps define critical styling here that won't be captured otherwise.
         - `--outdir`: Output directory (default: `.stitch`).
