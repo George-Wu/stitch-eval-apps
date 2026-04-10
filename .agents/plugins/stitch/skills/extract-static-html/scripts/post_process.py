@@ -67,7 +67,7 @@ def inline_images(html: str, base_dir: str) -> tuple[str, int]:
         # Try resolving the path: first as-is, then under base_dir
         candidates = [local_path]
         if base_dir:
-            candidates.append(os.path.join(base_dir, local_path))
+            candidates.append(os.path.join(base_dir, local_path.lstrip('/')))
 
         resolved = None
         for candidate in candidates:
